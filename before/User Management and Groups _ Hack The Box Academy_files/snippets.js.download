@@ -1,0 +1,95 @@
+;(function() {
+'use strict';
+
+Appcues.registerTrait(
+  "@account-213301/snippet:8641f6bb-cdda-4d41-9f81-8a9d91f12581",
+  function(callbackContext) {
+    callbackContext.addHook('step.prebegin', async function(hookContext) {
+      try {
+        var config = hookContext.getTraitConfig() || {};
+        var elementId = config.elementId || null;
+        var context = Appcues.__createSnippetContext(hookContext, config, elementId);
+        await Promise.all([]);
+      } catch (e) {
+        Appcues.__reportSnippetError(hookContext, "@account-213301/snippet:8641f6bb-cdda-4d41-9f81-8a9d91f12581", 'setup', e);
+      }
+    });
+    callbackContext.addHook('step.postrender', function(hookContext) {
+      try {
+        var config = hookContext.getTraitConfig() || {};
+        var elementId = config.elementId || null;
+        var context = Appcues.__createSnippetContext(hookContext, config, elementId);
+        
+(function () {
+  try {
+    if (!context.element) {
+      return;
+    }
+
+    context.element.innerHTML = `
+      <style>
+        .htb-new-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          font-family: inherit;
+        }
+
+        .htb-new-rays {
+          width: 38px;
+          height: 38px;
+          overflow: visible;
+        }
+
+        .htb-new-rays line {
+          stroke: #9FEF00;
+          stroke-width: 4;
+          stroke-linecap: round;
+        }
+
+        .htb-new-label {
+          background: #9FEF00;
+          color: #101820;
+          font-size: 16px;
+          font-weight: 800;
+          letter-spacing: 0.3px;
+          padding: 7px 20px;
+          border-radius: 30px;
+          line-height: 1.2;
+        }
+      </style>
+
+      <div class="htb-new-badge">
+        <svg class="htb-new-rays" viewBox="0 0 38 38">
+          <line x1="10" y1="3" x2="17" y2="14"/>
+          <line x1="2" y1="20" x2="14" y2="22"/>
+          <line x1="8" y1="34" x2="17" y2="27"/>
+        </svg>
+
+        <span class="htb-new-label">NEW</span>
+      </div>
+    `;
+
+  } catch (error) {
+    context.reportError(`Snippet failed: ${String(error)}`);
+  }
+})();
+
+      } catch (e) {
+        Appcues.__reportSnippetError(hookContext, "@account-213301/snippet:8641f6bb-cdda-4d41-9f81-8a9d91f12581", 'execute', e);
+      }
+    });
+    callbackContext.addHook('step.end', function(hookContext) {
+      try {
+        var config = hookContext.getTraitConfig() || {};
+        var elementId = config.elementId || null;
+        var context = Appcues.__createSnippetContext(hookContext, config, elementId);
+        if (context.element) { context.element.innerHTML = ''; }
+      } catch (e) {
+        Appcues.__reportSnippetError(hookContext, "@account-213301/snippet:8641f6bb-cdda-4d41-9f81-8a9d91f12581", 'cleanup', e);
+      }
+    });
+  }
+);
+
+})();

@@ -1,0 +1,2 @@
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+.collapse-open>.collapse-content[data-v-33a17134],.collapse:focus:not(.collapse-close)>.collapse-content[data-v-33a17134],.collapse:not(.collapse-close)>input[type=checkbox]:checked~.collapse-content[data-v-33a17134],.collapse:not(.collapse-close)>input[type=radio]:checked~.collapse-content[data-v-33a17134],.collapse[open]>.collapse-content[data-v-33a17134]{min-height:unset!important}.collapse-open .collapse-content[data-v-33a17134]{height:auto!important}
